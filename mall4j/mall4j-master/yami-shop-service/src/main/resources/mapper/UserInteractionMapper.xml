@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yami.shop.dao.UserInteractionMapper">
+
+    <resultMap id="BaseResultMap" type="com.yami.shop.bean.model.UserInteraction">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="user_id" jdbcType="VARCHAR" property="userId" />
+        <result column="item_id" jdbcType="BIGINT" property="itemId" />
+        <result column="action_type" jdbcType="VARCHAR" property="actionType" />
+        <result column="weight" jdbcType="DOUBLE" property="weight" />
+        <result column="timestamp" jdbcType="BIGINT" property="timestamp" />
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, user_id, item_id, action_type, weight, timestamp, create_time, update_time
+    </sql>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM tz_user_interaction
+        WHERE user_id = #{userId}
+        ORDER BY timestamp DESC
+    </select>
+
+    <select id="selectByUserIdAndItemId" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM tz_user_interaction
+        WHERE user_id = #{userId}
+        AND item_id = #{itemId}
+        LIMIT 1
+    </select>
+
+    <select id="selectUserItemMatrix" resultType="java.util.Map">
+        SELECT
+        user_id,
+        item_id,
+        weight
+        FROM tz_user_interaction
+        ORDER BY user_id, item_id
+    </select>
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        INSERT INTO tz_user_interaction
+        (user_id, item_id, action_type, weight, timestamp, create_time, update_time)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.userId}, #{item.itemId}, #{item.actionType}, #{item.weight}, #{item.timestamp}, #{item.createTime}, #{item.updateTime})
+        </foreach>
+        ON DUPLICATE KEY UPDATE
+        weight = weight + VALUES(weight),
+        action_type = VALUES(action_type),
+        timestamp = VALUES(timestamp),
+        update_time = VALUES(update_time)
+    </insert>
+
+</mapper>

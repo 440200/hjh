@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="yami-shop-admin" />
+        <module name="yami-shop-sys" />
+        <module name="yami-shop-api" />
+        <module name="yami-shop-security-api" />
+        <module name="yami-shop-service" />
+        <module name="module-recommendation" />
+        <module name="yami-shop-bean" />
+        <module name="yami-shop-security-admin" />
+        <module name="yami-shop-common" />
+        <module name="yami-shop-security-common" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="recommendation-module" target="17" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="module-recommendation" options="-parameters" />
+      <module name="recommendation-module" options="-parameters" />
+      <module name="yami-shop" options="-parameters" />
+      <module name="yami-shop-admin" options="-parameters" />
+      <module name="yami-shop-api" options="-parameters" />
+      <module name="yami-shop-bean" options="-parameters" />
+      <module name="yami-shop-common" options="-parameters" />
+      <module name="yami-shop-security" options="-parameters" />
+      <module name="yami-shop-security-admin" options="-parameters" />
+      <module name="yami-shop-security-api" options="-parameters" />
+      <module name="yami-shop-security-common" options="-parameters" />
+      <module name="yami-shop-service" options="-parameters" />
+      <module name="yami-shop-sys" options="-parameters" />
+    </option>
+  </component>
+</project>
